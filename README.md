@@ -41,9 +41,9 @@ npm run tauri build   # instaladores em src-tauri/target/release/bundle
 
 ## Lançar uma versão nova (atualiza todas as apps instaladas)
 ```
-npm run release -- patch                    # 0.1.0 → 0.1.1
-npm run release -- minor --notes "O que mudou"
-npm run release -- 1.0.0
+npm run release patch                    # 0.1.0 → 0.1.1
+npm run release minor "O que mudou"      # o texto aparece nas notas da Release
+npm run release 1.0.0
 ```
 O script sobe a versão, corre os testes, compila e **assina** o instalador, faz commit + tag +
 push e cria a Release no GitHub com o instalador e o `latest.json`. As apps instaladas, ao

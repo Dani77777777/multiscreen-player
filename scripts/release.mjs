@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Lança uma versão nova do Multiscreen Player.
 //
-//   npm run release -- 0.2.0                 (ou patch | minor | major)
-//   npm run release -- patch --notes "Corrigido o volume"
+//   npm run release 0.2.0                    (ou patch | minor | major)
+//   npm run release patch "Corrigido o volume"
 //
 // 1. sobe a versão (package.json, tauri.conf.json, Cargo.toml)
 // 2. corre os testes
@@ -41,13 +41,18 @@ function run(cmd, args, env = {}) {
 }
 
 // --- Argumentos -------------------------------------------------------------
+// O 1.º argumento é a versão; o resto (com ou sem --notes) são as notas da versão.
+// (No PowerShell o npm "come" o -- e o --notes, por isso aceita-se texto solto.)
 const argv = process.argv.slice(2);
-let bump = null;
+const positional = [];
 let notes = "";
 for (let i = 0; i < argv.length; i++) {
   if (argv[i] === "--notes") notes = argv[++i] ?? "";
-  else bump = argv[i];
+  else if (argv[i].startsWith("--notes=")) notes = argv[i].slice(8);
+  else positional.push(argv[i]);
 }
+const bump = positional.shift() ?? null;
+if (!notes && positional.length) notes = positional.join(" ");
 if (!bump) fail("Diz a versão: npm run release -- 0.2.0   (ou patch | minor | major)");
 
 const pkgPath = join(ROOT, "package.json");
