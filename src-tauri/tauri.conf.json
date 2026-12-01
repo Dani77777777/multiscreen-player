@@ -1,0 +1,96 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Multiscreen Player",
+  "version": "0.1.0",
+  "identifier": "pt.igreja.multiscreen",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1430",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [
+      {
+        "label": "main",
+        "title": "Multiscreen Player — Controlo",
+        "url": "index.html",
+        "width": 1280,
+        "height": 820,
+        "minWidth": 960,
+        "minHeight": 600,
+        "additionalBrowserArgs": "--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection --autoplay-policy=no-user-gesture-required",
+        "backgroundColor": "#0e0f13",
+        "theme": "Dark"
+      },
+      {
+        "label": "audience",
+        "title": "Multiscreen Player — Público",
+        "url": "screen.html",
+        "width": 960,
+        "height": 540,
+        "decorations": false,
+        "visible": false,
+        "resizable": true,
+        "additionalBrowserArgs": "--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection --autoplay-policy=no-user-gesture-required",
+        "backgroundColor": "#000000",
+        "focus": false
+      },
+      {
+        "label": "stage",
+        "title": "Multiscreen Player — Retorno",
+        "url": "screen.html",
+        "width": 960,
+        "height": 540,
+        "decorations": false,
+        "visible": false,
+        "resizable": true,
+        "additionalBrowserArgs": "--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection --autoplay-policy=no-user-gesture-required",
+        "backgroundColor": "#000000",
+        "focus": false
+      }
+    ],
+    "security": {
+      "csp": {
+        "default-src": "'self'",
+        "script-src": "'self'",
+        "style-src": "'self' 'unsafe-inline'",
+        "img-src": "'self' asset: http://asset.localhost data: blob:",
+        "media-src": "'self' asset: http://asset.localhost blob:",
+        "connect-src": "ipc: http://ipc.localhost asset: http://asset.localhost",
+        "font-src": "'self' data:"
+      },
+      "assetProtocol": {
+        "enable": true,
+        "scope": ["**"]
+      },
+      "dangerousDisableAssetCspModification": ["style-src"]
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEE5NkUwRTMyMTRDMkRGREMKUldUYzM4SVVNZzV1cWJaK0N6REdzOHBBaFdjVWtlZmQ3bUZNcmFITEFQM1pqT041VXFQMW5WazUK",
+      "endpoints": [
+        "https://github.com/Dani77777777/multiscreen-player/releases/latest/download/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "createUpdaterArtifacts": true,
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "shortDescription": "Vídeos e música do YouTube nos ecrãs público e de retorno",
+    "category": "Video"
+  }
+}
