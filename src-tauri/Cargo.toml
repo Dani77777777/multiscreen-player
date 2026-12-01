@@ -1,6 +1,6 @@
 [package]
 name = "multiscreen-player"
-version = "0.1.0"
+version = "0.1.1"
 description = "Multiscreen Player — vídeos e música do YouTube nos ecrãs público e de retorno"
 license = "MIT"
 edition = "2021"
